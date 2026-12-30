@@ -1,0 +1,34 @@
+# Looks every day whether the signed files still last. Fails 10 days before one of
+# them ends, and GitHub then mails the maintainer. It only reads two dates; whether
+# the signatures are right is checked by Keynod itself.
+name: Update feed
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the published files
+        run: |
+          python3 - <<'PY'
+          import base64, json, sys, time, urllib.request
+          bad = False
+          for name, action in (("manifest", "sign it again with verqod renew"), ("authorization", "run verqod authorize with the root key, then verqod renew")):
+              url = f"https://onurrugur.github.io/keynod-updates/stable/{name}.json"
+              with urllib.request.urlopen(url, timeout=30) as answer:
+                  payload = json.loads(base64.b64decode(json.load(answer)["payload"]))
+              days = (payload["expiresAt"] - time.time()) / 86400
+              print(f"{name}: {days:.1f} days left")
+              if days < 10:
+                  bad = True
+                  print(f"::error::{name}.json ends in {days:.1f} days: {action}")
+          sys.exit(bad)
+          PY

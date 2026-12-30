@@ -1,0 +1,18 @@
+{
+  "fixed" : {
+    "AssetPrefix" : "\"Keynod-\"",
+    "AssetRedirectHosts" : "[\"release-assets.githubusercontent.com\"]",
+    "AuthorizationURL" : "\"https://onurrugur.github.io/keynod-updates/stable/authorization.json\"",
+    "HelperIdentifier" : "\"dev.keynod.verqod.helper\"",
+    "HostEntitlements" : "{\"com.apple.application-identifier\":\"247B5ATBBL.dev.keynod.app\",\"com.apple.developer.team-identifier\":\"247B5ATBBL\",\"keychain-access-groups\":[\"247B5ATBBL.dev.keynod.app\"]}",
+    "HostExecutable" : "\"Keynod\"",
+    "ManifestURL" : "\"https://onurrugur.github.io/keynod-updates/stable/manifest.json\"",
+    "MetadataOrigin" : "\"https://onurrugur.github.io\"",
+    "ReleaseBase" : "\"https://github.com/OnurrUgur/keynod/releases/download/\"",
+    "RootPublicKey" : "\"avHnRGhoYurkrXExac0gCOCr2R2wqY8CBJLNYmMoCb8=\"",
+    "TeamID" : "\"247B5ATBBL\""
+  },
+  "minimumEpoch" : 1,
+  "minimumLaunchableBuild" : 1,
+  "minimumSequence" : 1
+}
